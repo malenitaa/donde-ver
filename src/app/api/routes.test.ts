@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as discover } from "./discover/route";
 import { GET as leavingSoon } from "./leaving-soon/route";
+import { GET as title } from "./title/route";
 
 let fetchMock: ReturnType<typeof vi.fn>;
 
@@ -89,5 +90,39 @@ describe("CDN caching", () => {
     const upstreamDown = await discover(req("/api/discover?providers=8&country=AR&locale=es&type=movie"));
     expect(upstreamDown.status).toBe(502);
     expect(upstreamDown.headers.get("cache-control") ?? "").not.toContain("s-maxage");
+  });
+});
+
+describe("/api/title", () => {
+  it("rejects an id or type that would become a TMDB path, without calling TMDB", async () => {
+    for (const q of ["id=550%2Fx&type=movie", "id=-1&type=movie", "id=1e3&type=movie", "id=550&type=person", "id=550&type=movie%2F1"]) {
+      const res = await title(req(`/api/title?${q}&country=AR&locale=es`));
+      expect(res.status).toBe(400);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("asks TMDB for that one title and its platforms, and returns it with the country's offers", async () => {
+    fetchMock.mockImplementation(async (input: string | URL) => {
+      const url = String(input);
+      const body = url.includes("/watch/providers")
+        ? { results: { AR: { flatrate: [{ provider_id: 8, provider_name: "Netflix", logo_path: "/n.png" }] } } }
+        : { title: "The Matrix", release_date: "1999-03-31", runtime: 136, genres: [], poster_path: null, overview: "" };
+      return new Response(JSON.stringify(body), { status: 200 });
+    });
+    const res = await title(req("/api/title?id=603&type=movie&country=AR&locale=es"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toContain("s-maxage");
+    expect(upstreamUrls().map((u) => new URL(u).pathname).sort()).toEqual(["/3/movie/603", "/3/movie/603/watch/providers"]);
+    const { result } = await res.json();
+    expect(result).toMatchObject({ id: 603, mediaType: "movie", title: "The Matrix", year: 1999 });
+    expect(result.offers).toEqual([{ providerId: 8, providerName: "Netflix", logoPath: "/n.png", type: "flatrate" }]);
+  });
+
+  it("answers 502 without caching when TMDB fails", async () => {
+    fetchMock.mockImplementation(async () => new Response("{}", { status: 500 }));
+    const res = await title(req("/api/title?id=603&type=movie&country=AR&locale=es"));
+    expect(res.status).toBe(502);
+    expect(res.headers.get("Cache-Control") ?? "").not.toContain("s-maxage");
   });
 });

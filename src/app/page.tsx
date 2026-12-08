@@ -12,6 +12,7 @@ import CountryModal from "@/components/CountryModal";
 import { useLocale } from "@/components/LocaleProvider";
 import { useCountry, usePlatforms, useWatchlist } from "@/lib/storage";
 import type { Title } from "@/lib/types";
+import { parseTitleLink } from "@/lib/titleLink";
 
 const DEFAULT_FILTERS: Filters = { type: "all", genre: null, maxRuntime: null, leavingSoon: false };
 
@@ -24,6 +25,10 @@ export default function Home() {
   const [editingPlatforms, setEditingPlatforms] = useState(false);
   const [editingCountry, setEditingCountry] = useState(false);
   const [query, setQuery] = useState("");
+  // A link from another site naming one title (`/?tmdb=603`). Read once: the
+  // page renders nothing until localStorage loads, so the server and the first
+  // client render match whatever this holds.
+  const [titleLink] = useState(() => (typeof window === "undefined" ? null : parseTitleLink(window.location.search)));
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [results, setResults] = useState<Title[]>([]);
   // JustWatch ids of the user's platforms that JustWatch has no expiry dates for.
@@ -43,8 +48,8 @@ export default function Home() {
   useEffect(() => {
     if (!platformsLoaded || !countryLoaded || !platforms || platforms.length === 0 || !countryCode) return;
 
-    const mode = filters.leavingSoon ? "leaving" : query ? "search" : "discover";
-    const cacheKey = JSON.stringify({ mode, query, filters, providerIds, justWatchIds, countryCode, locale });
+    const mode = filters.leavingSoon ? "leaving" : query ? "search" : titleLink ? "title" : "discover";
+    const cacheKey = JSON.stringify({ mode, query, titleLink, filters, providerIds, justWatchIds, countryCode, locale });
     // A failed request is never written to `cache` below (only the success
     // path does), so bumping `retryKey` to force this effect to re-run always
     // reaches the fetch again instead of replaying a stale cached result.
@@ -80,6 +85,11 @@ export default function Home() {
           );
           if (!res.ok) throw new Error("search failed");
           data = (await res.json()).results;
+        } else if (mode === "title" && titleLink) {
+          const params = new URLSearchParams({ id: titleLink.id, type: titleLink.type, country: countryCode, locale });
+          const res = await fetch(`/api/title?${params.toString()}`, { signal: controller.signal });
+          if (!res.ok) throw new Error("title failed");
+          data = [(await res.json()).result];
         } else {
           const params = new URLSearchParams({ providers: providerIds.join(","), country: countryCode, locale });
           if (filters.type !== "all") params.set("type", filters.type);
@@ -90,7 +100,8 @@ export default function Home() {
           data = (await res.json()).results;
         }
 
-        if (mode !== "discover") {
+        // The linked title is shown whatever the filters say: it's what was asked for.
+        if (mode === "leaving" || mode === "search") {
           if (filters.type !== "all") data = data.filter((t) => t.mediaType === filters.type);
           if (filters.genre) {
             const g = filters.genre.toLowerCase();
@@ -112,7 +123,7 @@ export default function Home() {
 
     run();
     return () => controller.abort();
-  }, [query, filters, platforms, platformsLoaded, countryLoaded, countryCode, providerIds, justWatchIds, locale, retryKey]);
+  }, [query, titleLink, filters, platforms, platformsLoaded, countryLoaded, countryCode, providerIds, justWatchIds, locale, retryKey]);
 
   if (!platformsLoaded || !countryLoaded) return null;
 
@@ -128,7 +139,9 @@ export default function Home() {
   }
 
   const matched = results.filter((t) => t.offers.some((o) => providerIds.includes(o.providerId) || o.providerId === 0));
-  const showUnmatched = query && !filters.leavingSoon && matched.length === 0 && results.length > 0;
+  // What the person looked for: their search, or the title a link opened.
+  const lookedFor = query || (titleLink && !filters.leavingSoon ? (results[0]?.title ?? "") : "");
+  const showUnmatched = lookedFor && !filters.leavingSoon && matched.length === 0 && results.length > 0;
   const platformsWithoutDates = filters.leavingSoon
     ? platforms.filter((p) => p.justWatchId && withoutDates.includes(p.justWatchId)).map((p) => p.name)
     : [];
@@ -193,7 +206,7 @@ export default function Home() {
 
         {status === "ready" && showUnmatched && (
           <>
-            <EmptyState title={t.notInYourApps(query)} description={t.availableElsewhere} />
+            <EmptyState title={t.notInYourApps(lookedFor)} description={t.availableElsewhere} />
             <div className="mt-4">
               <ResultsGrid
                 titles={results}

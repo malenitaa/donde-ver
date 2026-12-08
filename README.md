@@ -26,6 +26,9 @@ La primera vez elegís tu país y qué plataformas tenés. Desde ahí todo se fi
   30 días. Tiene límites: ver [abajo](#por-irse-del-catálogo-qué-agarra-y-qué-no).
 - **Mi lista:** guardás títulos para ver después.
 - **Idioma:** español o inglés.
+- **Link a un título:** `catalogio.vercel.app/?tmdb=<id>` abre directo esa película por su id
+  de [TMDB](https://www.themoviedb.org/); para una serie, `&type=tv`. Lo usa
+  [synopsia](https://synopsia.vercel.app) para mandarte a ver dónde está una película.
 
 ## Preguntas frecuentes
 
@@ -114,7 +117,7 @@ Un push a `main` despliega a producción en Vercel; cada PR tiene su vista previ
 | Carpeta | Qué hay |
 |---|---|
 | `src/app/` | Las páginas: el buscador (`page.tsx`) y Mi lista (`watchlist/`). También el ícono y las imágenes para redes. |
-| `src/app/api/` | Cinco rutas: `search`, `discover`, `providers`, `regions` (TMDB) y `leaving-soon` (JustWatch). Validan los parámetros y cachean las respuestas una hora o un día en la CDN. |
+| `src/app/api/` | Seis rutas: `search`, `discover`, `title`, `providers`, `regions` (TMDB) y `leaving-soon` (JustWatch). Validan los parámetros y cachean las respuestas una hora o un día en la CDN. |
 | `src/components/` | Los componentes de la interfaz: buscador, filtros, grilla, onboarding, pie con el crédito a TMDB y JustWatch. |
 | `src/lib/` | `tmdb.ts` y `justwatch.ts` (clientes), `providers.ts` (plataformas ofrecidas), `storage.ts` (lo que se guarda en el navegador), `i18n.ts` (textos en español e inglés). |
 

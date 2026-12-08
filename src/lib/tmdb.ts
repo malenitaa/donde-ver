@@ -182,6 +182,19 @@ async function enrichWithDetails(mediaType: MediaType, id: number, region: strin
   return titleFromDetails(mediaType, id, region, detailsResult.details, providers);
 }
 
+/**
+ * One title by its TMDB id, with the region's offers. Unlike the list helpers it
+ * doesn't swallow errors: a link to a single title that TMDB can't answer is an
+ * error to show, not an empty result.
+ */
+export async function getTitle(mediaType: MediaType, id: number, region: string, locale: Locale): Promise<Title> {
+  const [details, providers] = await Promise.all([
+    tmdbFetch<TmdbDetails>(`/${mediaType}/${id}`, TMDB_LANGUAGE[locale]),
+    tmdbFetch<TmdbProvidersResponse>(`/${mediaType}/${id}/watch/providers`, TMDB_LANGUAGE[locale]),
+  ]);
+  return titleFromDetails(mediaType, id, region, details, providers);
+}
+
 export async function searchTitles(query: string, region: string, locale: Locale, limit = 20): Promise<Title[]> {
   const search = await tmdbFetch<{
     results: { id: number; media_type: string }[];

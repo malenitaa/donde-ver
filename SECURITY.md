@@ -40,6 +40,7 @@ Solo entra en la tabla lo que tiene test o se verificó a mano.
 | La clave de TMDB solo se lee en el servidor: un componente de cliente que importe el cliente de TMDB rompe el build. | `src/lib/tmdb.ts` (`import "server-only"`) | — (lo impone Next.js en `npm run build`) |
 | `/api/discover` rechaza un `type` fuera de película, serie o todo, sin llamar a TMDB; así nadie elige la ruta de la consulta. | `src/app/api/discover/route.ts` | `src/app/api/routes.test.ts` |
 | `/api/discover` solo acepta las duraciones que ofrece el filtro. | `src/app/api/discover/route.ts` | `src/app/api/routes.test.ts` |
+| `/api/title` solo acepta un id de dígitos y `movie` o `tv`, sin llamar a TMDB si no; así nadie elige la ruta de la consulta. | `src/app/api/title/route.ts` | `src/app/api/routes.test.ts` |
 | `/api/leaving-soon` solo le pregunta a JustWatch por las plataformas que ofrece el sitio, una vez cada una. | `src/app/api/leaving-soon/route.ts` | `src/app/api/routes.test.ts` |
 | Los errores de `/api` no se cachean en la CDN. | `src/lib/cacheHeaders.ts` | `src/app/api/routes.test.ts` |
 | El sitio manda CSP, HSTS, `X-Frame-Options: DENY` y `nosniff`. | `next.config.ts` | — (verificado con `curl -I` contra producción, 08/12/2026) |
