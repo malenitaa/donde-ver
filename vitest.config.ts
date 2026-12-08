@@ -1,5 +1,5 @@
 import path from "node:path";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
@@ -12,5 +12,7 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Agent worktrees are full copies of the repo: their tests aren't ours.
+    exclude: [...configDefaults.exclude, ".claude/**"],
   },
 });

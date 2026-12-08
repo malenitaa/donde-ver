@@ -1,0 +1,32 @@
+name: Algo no anda
+description: El sitio hace algo distinto de lo que dice el README.
+labels: [bug]
+body:
+  - type: textarea
+    id: que-pasa
+    attributes:
+      label: Qué pasa
+      description: Qué hiciste y qué viste. Si hay un mensaje de error, pegalo tal cual.
+    validations:
+      required: true
+  - type: textarea
+    id: que-esperabas
+    attributes:
+      label: Qué esperabas que pase
+    validations:
+      required: true
+  - type: textarea
+    id: reproducir
+    attributes:
+      label: Cómo reproducirlo
+      description: País, plataformas elegidas y título buscado, si aplica.
+      placeholder: |
+        1. Elegí Argentina y Netflix.
+        2. Busqué "…".
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: Navegador y dispositivo
+      placeholder: Chrome 131 en Android
