@@ -31,12 +31,16 @@ dependencias. [AGENTS.md](AGENTS.md) tiene la estructura y las convenciones.
 
 - **Una rama por issue:** `<tipo>/<n>-<slug>`, por ejemplo `fix/12-poster-vacio`. Tipos:
   `feat`, `fix`, `docs`, `chore`, `test`.
-- **Un cambio por PR, con tests.** Los cuatro chequeos del CI en verde antes de abrirlo.
+- **Un cambio por PR, con tests.** Los tests cubren `src/app/api/` y `src/lib/`; no hay tests
+  de componentes, así que un cambio de interfaz se prueba en la vista previa y se anota en
+  la plantilla. Los cinco chequeos del CI en verde antes de abrirlo:
+  `npm run typecheck && npm run lint && npm test && npm run build && npm audit --omit=dev --audit-level=high`.
 - **Título en commit convencional con alcance:** `feat(api): …`, `fix(ui): …`, `docs: …`.
   Se mergea con squash, así que el título queda como mensaje en `main`.
 - **El cuerpo sigue la plantilla** y cierra el issue con `Closes #<n>`.
-- **Lo visible se documenta:** en el README si cambia cómo se usa, y siempre en el
-  [CHANGELOG](CHANGELOG.md), bajo `Unreleased`.
+- **Lo visible se documenta en el mismo PR:** el README si cambia cómo se usa, y una línea
+  en el [CHANGELOG](CHANGELOG.md), bajo `Unreleased`, si cambia algo visible: lo que ve o
+  puede hacer quien usa el sitio, o lo que lee en el README.
 - **Textos de la interfaz en los dos idiomas** (`src/lib/i18n.ts`).
 
 ## CI
@@ -44,9 +48,11 @@ dependencias. [AGENTS.md](AGENTS.md) tiene la estructura y las convenciones.
 | Workflow | Cuándo | Qué chequea |
 |---|---|---|
 | `ci` | cada PR y cada push a `main` | `typecheck`, `lint`, `test`, `build` y `npm audit` de lo que llega a producción |
-| Dependabot | semanal | npm (lo menor agrupado en un PR) y GitHub Actions; espera 7 días cada versión nueva |
 
-Las acciones están fijadas por commit y Dependabot las mueve.
+Las acciones están fijadas por commit. Dependabot (`.github/dependabot.yml`) abre PRs una
+vez por semana para npm (lo menor agrupado en uno) y GitHub Actions, y espera 7 días cada
+versión nueva. No propone los majors de `@types/node`, Vitest, ESLint ni TypeScript: el
+motivo de cada uno está comentado en ese archivo.
 
 ## Qué pasa al mergear
 

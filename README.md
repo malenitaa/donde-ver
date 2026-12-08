@@ -97,13 +97,14 @@ cp .env.example .env.local   # completá TMDB_API_KEY
 npm run dev
 ```
 
-Abrí http://localhost:3000. Los chequeos que corre el CI en cada PR:
+Abrí http://localhost:3000. Los chequeos que corre el CI en cada PR y en cada push a `main`:
 
 ```bash
 npm run typecheck
 npm run lint
 npm test
 npm run build
+npm audit --omit=dev --audit-level=high
 ```
 
 Un push a `main` despliega a producción en Vercel; cada PR tiene su vista previa.
@@ -128,7 +129,8 @@ Channel". Cada plataforma tiene además su código de JustWatch (`nfx`, `dnp`…
 ## Contribuir
 
 - **Lo que falta:** [los issues](https://github.com/malenitaa/donde-ver/issues) son el roadmap.
-- **Cómo mandar un cambio:** [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Cómo mandar un cambio:** [CONTRIBUTING.md](CONTRIBUTING.md). Las reglas para agentes
+  de código están en [AGENTS.md](AGENTS.md).
 - **Si encontrás una vulnerabilidad:** [SECURITY.md](SECURITY.md). Nunca en un issue público.
 - **Qué cambió:** [CHANGELOG.md](CHANGELOG.md).
 

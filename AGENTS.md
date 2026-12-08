@@ -15,9 +15,12 @@ las de tu entrenamiento. Antes de escribir código, leé la guía que correspond
 
 - `src/app/`: páginas (App Router). `page.tsx` es el buscador; `watchlist/` es Mi lista.
 - `src/app/api/`: rutas del servidor. Son lo único que habla con TMDB y JustWatch. Cada
-  parámetro que llega a una URL de afuera se valida contra una lista cerrada.
-  `routes.test.ts` lo prueba para `type` y `maxRuntime` de `/api/discover` y las plataformas de
-  `/api/leaving-soon`; un parámetro nuevo trae su test.
+  parámetro que llega a una URL de afuera se valida antes de usarse. `routes.test.ts` lo
+  prueba para `type` y `maxRuntime` de `/api/discover` (lista cerrada), los ids de plataforma
+  de `/api/discover` (descarta los que no son enteros positivos y los repetidos) y las
+  plataformas de `/api/leaving-soon` (lista cerrada). El resto (`country`, `genre`, la
+  búsqueda y los parámetros de `search`, `providers` y `regions`) se valida por formato, por
+  largo o, `genre`, contra la lista de géneros de TMDB, y no tiene test. Un parámetro nuevo trae su test.
 - `src/components/`: componentes de cliente.
 - `src/lib/tmdb.ts`, `src/lib/justwatch.ts`: clientes de las APIs. Importan `server-only`:
   no los importes desde un componente de cliente.
@@ -33,6 +36,7 @@ npm run typecheck
 npm run lint
 npm test              # vitest; mockea fetch, no llama a TMDB ni a JustWatch
 npm run build
+npm audit --omit=dev --audit-level=high   # lo corre el CI
 ```
 
 Para `npm run dev` hace falta `TMDB_API_KEY` en `.env.local` (ver `.env.example`).
