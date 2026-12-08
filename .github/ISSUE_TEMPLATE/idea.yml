@@ -1,0 +1,14 @@
+name: Idea
+description: Algo que te gustaría poder hacer con el sitio.
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué querés lograr
+      description: El problema, no la solución. "Quiero saber si un título está en mi plan con publicidad", no "agregar un filtro".
+    validations:
+      required: true
+  - type: textarea
+    id: hoy
+    attributes:
+      label: Cómo lo resolvés hoy
