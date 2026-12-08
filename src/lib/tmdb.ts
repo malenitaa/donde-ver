@@ -243,7 +243,7 @@ export async function discoverTitles(opts: {
   const survivors = detailsResults.filter((r): r is { id: number; details: TmdbDetails } => {
     if (!r) return false;
     const runtime = runtimeFromDetails(opts.mediaType, r.details);
-    return runtime !== null && runtime <= maxRuntime;
+    return runtime !== null && runtime > 0 && runtime <= maxRuntime;
   });
 
   const withProviders = await Promise.all(

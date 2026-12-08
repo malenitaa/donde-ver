@@ -50,6 +50,38 @@ describe("/api/discover", () => {
     }
   });
 
+  it.each(["movie", "tv"])("excludes unknown %s runtimes when a maximum is set", async (type) => {
+    const runtimes = new Map([
+      [1, 0],
+      [2, null],
+      [3, 90],
+      [4, 91],
+    ]);
+    fetchMock.mockImplementation(async (input: string | URL) => {
+      const { pathname, searchParams } = new URL(input);
+      if (pathname === `/3/discover/${type}`) {
+        const results = searchParams.get("page") === "1" ? [...runtimes.keys()].map((id) => ({ id })) : [];
+        return Response.json({ results });
+      }
+      if (pathname.endsWith("/watch/providers")) {
+        return Response.json({ results: {} });
+      }
+      const runtime = runtimes.get(Number(pathname.split("/").at(-1)));
+      if (runtime !== undefined) {
+        return Response.json(type === "movie" ? { runtime } : { episode_run_time: runtime === null ? [] : [runtime] });
+      }
+      return Response.json({ genres: [] });
+    });
+
+    const res = await discover(req(`/api/discover?providers=8&country=AR&locale=es&type=${type}&maxRuntime=90`));
+    expect(res.status).toBe(200);
+    const { results } = await res.json();
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({ id: 3, runtime: 90 });
+    const providerPaths = upstreamUrls().map((url) => new URL(url).pathname).filter((path) => path.endsWith("/watch/providers"));
+    expect(providerPaths).toEqual([`/3/${type}/3/watch/providers`]);
+  });
+
   it("drops invalid and repeated provider ids and sorts the rest", async () => {
     const res = await discover(req("/api/discover?providers=337,8,8,1.5,-5,abc&country=AR&locale=es&type=movie"));
     expect(res.status).toBe(200);

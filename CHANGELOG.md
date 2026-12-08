@@ -12,3 +12,7 @@ hasta que se corte una versión.
 
 - README con cómo funciona "por irse del catálogo" y sus límites, y guías para contribuir y
   reportar problemas de seguridad.
+
+### Fixed
+
+- El filtro de duración excluye las películas y series cuya duración se desconoce.
