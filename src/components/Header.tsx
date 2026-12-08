@@ -38,7 +38,7 @@ export default function Header({ onEditPlatforms, onEditCountry }: Props) {
             className="flex items-center gap-1 whitespace-nowrap rounded-full border border-neutral-800 px-2.5 py-1 hover:border-neutral-600 hover:text-neutral-50 sm:px-3 sm:py-1.5"
             aria-label={t.editCountryAria}
           >
-            <span aria-hidden>🌎</span> {t.editCountry}
+            {t.editCountry}
           </button>
           <button
             type="button"
@@ -46,7 +46,7 @@ export default function Header({ onEditPlatforms, onEditCountry }: Props) {
             className="flex items-center gap-1 whitespace-nowrap rounded-full border border-neutral-800 px-2.5 py-1 hover:border-neutral-600 hover:text-neutral-50 sm:px-3 sm:py-1.5"
             aria-label={t.editPlatformsAria}
           >
-            <span aria-hidden>⚙️</span> {t.editPlatforms}
+            {t.editPlatforms}
           </button>
         </nav>
       </div>

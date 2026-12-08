@@ -8,6 +8,11 @@ hasta que se corte una versión.
 
 ## [Unreleased]
 
+### Changed
+
+- La imagen que aparece al compartir el link muestra solo plataformas que el sitio ofrece (sacamos Star+) y la dirección del sitio.
+- El sitio usa la fuente del sistema y los botones del encabezado van sin emojis.
+
 ### Added
 
 - README con cómo funciona "por irse del catálogo" y sus límites, y guías para contribuir y

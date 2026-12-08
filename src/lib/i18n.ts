@@ -103,7 +103,7 @@ export const STRINGS = {
     onboardingDescription:
       "Elegí el país de tus cuentas de streaming y qué plataformas tenés ahí. Filtramos todo lo que ves para que solo aparezca contenido disponible en esas apps.",
     countryLabel: "País del catálogo",
-    countryHelp: "No se detecta por ubicación — elegilo vos.",
+    countryHelp: "No se detecta por ubicación: elegilo vos.",
     platformsLabel: "Tus plataformas",
     platformsModalDescription: "Marcá las que tenés. Filtramos todo lo que ves para que solo aparezca contenido disponible ahí.",
     save: "Guardar",
@@ -159,7 +159,7 @@ export const STRINGS = {
     onboardingDescription:
       "Pick the country your streaming accounts are in and which platforms you have there. We filter everything you see so only content available on those apps shows up.",
     countryLabel: "Catalog country",
-    countryHelp: "Not detected by location — you choose it.",
+    countryHelp: "Not detected by location: you choose it.",
     platformsLabel: "Your platforms",
     platformsModalDescription: "Check off the ones you have. We filter everything you see so only content available there shows up.",
     save: "Save",

@@ -1,15 +1,14 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Dónde ver — buscá películas y series en tus plataformas";
+export const alt = "Dónde ver: buscá películas y series en tus plataformas";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const PLATFORMS = [
   { label: "Netflix", color: "#E50914" },
-  { label: "Max", color: "#7B2FF7" },
+  { label: "HBO Max", color: "#7B2FF7" },
   { label: "Prime Video", color: "#1FA1E0" },
   { label: "Disney+", color: "#1E90FF" },
-  { label: "Star+", color: "#00E8C6" },
 ];
 
 export default function Image() {
@@ -23,7 +22,7 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "linear-gradient(135deg, #0a0a0a 0%, #141414 100%)",
+          background: "#0a0a0a",
           fontFamily: "sans-serif",
         }}
       >
@@ -65,23 +64,7 @@ export default function Image() {
           </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            padding: "14px 26px",
-            borderRadius: 999,
-            background: "#34d399",
-            color: "#0a0a0a",
-            fontSize: 26,
-            fontWeight: 600,
-            width: "auto",
-            alignSelf: "flex-start",
-          }}
-        >
-          🔎 Buscá. Filtrá por tus apps. Mirá.
-        </div>
+        <div style={{ display: "flex", fontSize: 28, color: "#34d399" }}>catalogio.vercel.app</div>
       </div>
     ),
     { ...size }
