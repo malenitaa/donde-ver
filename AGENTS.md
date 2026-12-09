@@ -18,7 +18,8 @@ las de tu entrenamiento. Antes de escribir código, leé la guía que correspond
   parámetro que llega a una URL de afuera se valida antes de usarse. `routes.test.ts` lo
   prueba para `type` y `maxRuntime` de `/api/discover` (lista cerrada), los ids de plataforma
   de `/api/discover` (descarta los que no son enteros positivos y los repetidos) y las
-  plataformas de `/api/leaving-soon` (lista cerrada). El resto (`country`, `genre`, la
+  plataformas de `/api/leaving-soon` (lista cerrada), y `id` y `type` de `/api/title` (solo
+  dígitos; `movie` o `tv`). El resto (`country`, `genre`, la
   búsqueda y los parámetros de `search`, `providers` y `regions`) se valida por formato, por
   largo o, `genre`, contra la lista de géneros de TMDB, y no tiene test. Un parámetro nuevo trae su test.
 - `src/components/`: componentes de cliente.
