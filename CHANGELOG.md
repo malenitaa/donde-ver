@@ -8,6 +8,11 @@ hasta que se corte una versión.
 
 ## [Unreleased]
 
+### Changed
+
+- La imagen que aparece al compartir el link muestra solo plataformas que el sitio ofrece (sacamos Star+) y la dirección del sitio.
+- El sitio usa la fuente del sistema y los botones del encabezado van sin emojis.
+
 ### Added
 
 - Un link `/?tmdb=<id>` abre directo un título por su id de TMDB, con sus plataformas. Así otros sitios, como synopsia, pueden mandarte a ver dónde está una película.

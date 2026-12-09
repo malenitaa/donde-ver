@@ -8,7 +8,11 @@ export default function Icon() {
     (
       <div
         style={{
-          fontSize: 24,
+          fontSize: 22,
+          fontWeight: 700,
+          color: "#0a0a0a",
+          background: "#34d399",
+          borderRadius: 6,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -16,7 +20,7 @@ export default function Icon() {
           height: "100%",
         }}
       >
-        🎬
+        D
       </div>
     ),
     { ...size }
