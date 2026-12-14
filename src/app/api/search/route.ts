@@ -6,7 +6,8 @@ import { parseLocale, isValidCountry } from "@/lib/i18n";
 const MAX_QUERY_CHARS = 200;
 
 export async function GET(request: NextRequest) {
-  const query = request.nextUrl.searchParams.get("q")?.trim().slice(0, MAX_QUERY_CHARS);
+  const input = request.nextUrl.searchParams.get("q")?.trim() ?? "";
+  const query = [...input].slice(0, MAX_QUERY_CHARS).join("");
   const country = request.nextUrl.searchParams.get("country");
   const locale = parseLocale(request.nextUrl.searchParams.get("locale"));
   if (!query) {

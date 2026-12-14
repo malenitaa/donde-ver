@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as discover } from "./discover/route";
 import { GET as leavingSoon } from "./leaving-soon/route";
+import { GET as search } from "./search/route";
 import { GET as title } from "./title/route";
 
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -56,6 +57,23 @@ describe("/api/discover", () => {
     expect(res.status).toBe(200);
     const discoverCall = upstreamUrls().find((u) => u.includes("/discover/movie"))!;
     expect(new URL(discoverCall).searchParams.get("with_watch_providers")).toBe("8|337");
+  });
+
+  it("does not call TMDB when no provider is a positive safe decimal id", async () => {
+    const res = await discover(req("/api/discover?providers=1e21,0x10,9007199254740992&country=AR&locale=es"));
+    expect(await res.json()).toEqual({ results: [] });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("/api/search", () => {
+  it("cuts the query at 200 code points without breaking the last emoji", async () => {
+    const first200 = "a".repeat(199) + "\u{1F3AC}";
+    const query = encodeURIComponent(" " + first200 + "extra ");
+    const res = await search(req("/api/search?country=AR&locale=es&q=" + query));
+    expect(res.status).toBe(200);
+    const [searchCall] = upstreamUrls();
+    expect(new URL(searchCall).searchParams.get("query")).toBe(first200);
   });
 });
 

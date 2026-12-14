@@ -8,6 +8,10 @@ hasta que se corte una versión.
 
 ## [Unreleased]
 
+### Fixed
+
+- Las búsquedas largas conservan un emoji en el límite y el filtro por plataforma descarta ids que no sean enteros decimales válidos.
+
 ### Changed
 
 - La imagen que aparece al compartir el link muestra solo plataformas que el sitio ofrece (sacamos Star+) y la dirección del sitio.

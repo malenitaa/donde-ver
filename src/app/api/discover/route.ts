@@ -19,8 +19,9 @@ export async function GET(request: NextRequest) {
     ...new Set(
       (params.get("providers") ?? "")
         .split(",")
+        .filter((id) => /^\d+$/.test(id))
         .map(Number)
-        .filter((n) => Number.isInteger(n) && n > 0)
+        .filter((n) => Number.isSafeInteger(n) && n > 0)
     ),
   ]
     .sort((a, b) => a - b)
